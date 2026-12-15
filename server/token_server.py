@@ -14,6 +14,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from livekit import api
 from pydantic import BaseModel, Field
+from fastapi.staticfiles import StaticFiles
 
 load_dotenv(".env.local")
 
@@ -74,3 +75,7 @@ async def create_token(request: TokenRequest) -> dict[str, str]:
         "participant_token": token.to_jwt(),
         "room_name": request.room_name,
     }
+
+
+# Serve the browser UI from the same origin as the token API.
+app.mount("/", StaticFiles(directory="web", html=True), name="web")
