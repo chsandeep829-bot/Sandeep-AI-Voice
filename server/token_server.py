@@ -12,9 +12,9 @@ from datetime import timedelta
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from livekit import api
 from pydantic import BaseModel, Field
-from fastapi.staticfiles import StaticFiles
 
 load_dotenv(".env.local")
 
