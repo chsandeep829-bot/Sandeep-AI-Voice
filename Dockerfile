@@ -46,7 +46,7 @@ RUN mkdir -p src
 # --locked ensures we use exact versions from uv.lock for reproducible builds
 # This creates a virtual environment and installs all dependencies
 # Ensure your uv.lock file is checked in for consistency across environments
-RUN uv lock --python ${PYTHON_VERSION} && uv sync --locked
+RUN uv lock --python 3.12 && uv sync --locked
 
 # Pre-download any ML models or files the agent needs
 # This runs before COPY . . so the download layer is cached across code-only changes.
