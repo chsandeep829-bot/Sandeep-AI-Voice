@@ -2,7 +2,6 @@ import logging
 import textwrap
 
 from dotenv import load_dotenv
-from livekit import agents
 from livekit.agents import (
     Agent,
     AgentServer,
