@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101827" />
+    <meta name="description" content="Sandeep AI Voice multilingual browser assistant" />
+    <title>Sandeep AI Voice</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <div>
+          <p class="eyebrow">SANDEEP DEVELOPMENTS</p>
+          <h1>Sandeep AI Voice</h1>
+        </div>
+        <span class="status-pill" id="connection-status">Offline</span>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow">YOUR MULTILINGUAL AI ASSISTANT</p>
+        <h2>Speak naturally.<br /><span>Get helpful answers.</span></h2>
+        <p class="intro">Talk with an AI assistant in English, తెలుగు, or हिन्दी. It will try to reply in the language you use.</p>
+      </section>
+
+      <section class="voice-card" aria-label="Voice controls">
+        <div class="orb" id="voice-orb" aria-hidden="true"><span></span></div>
+        <p class="voice-state" id="voice-state">Ready when you are</p>
+        <p class="voice-help" id="voice-help">Start a session and allow microphone access when your browser asks.</p>
+        <div class="controls">
+          <button class="primary" id="start-button" type="button">Start voice chat</button>
+          <button class="secondary" id="end-button" type="button" disabled>End session</button>
+        </div>
+        <p class="notice">This is an AI assistant, not a human. Your microphone is used only during an active session.</p>
+      </section>
+
+      <section class="transcript-card">
+        <div class="section-heading">
+          <h3>Conversation</h3>
+          <span>Live session</span>
+        </div>
+        <div id="transcript" class="transcript" aria-live="polite">
+          <p class="empty-state">Your conversation will appear here when transcript events are available.</p>
+        </div>
+      </section>
+
+      <footer>Built with LiveKit Agents · Browser voice demo</footer>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
