@@ -37,15 +37,13 @@ You need Python 3.11+, [uv](https://docs.astral.sh/uv/getting-started/installati
    uv run python src/agent.py dev
    ```
 
-4. In terminal two, start the token API:
+4. Start the combined token API and browser app:
 
    ```bash
    uv run uvicorn server.token_server:app --host 127.0.0.1 --port 8000
    ```
 
-5. Serve the browser files in `web/` on port 5173 and proxy `/api` to the token API on port 8000. For example, with a local Vite dev server, configure a proxy for `/api`. The browser page expects `POST /api/token`.
-
-   The browser app uses the LiveKit JavaScript SDK from jsDelivr. A production deployment should serve the frontend over HTTPS and place the token API behind the same trusted origin or a narrowly configured CORS origin.
+5. Open `http://127.0.0.1:8000` in your browser. The app uses the LiveKit JavaScript SDK from jsDelivr. A production deployment must use HTTPS and restrict `FRONTEND_ORIGIN` to the exact public frontend origin.
 
 ## AI models
 
